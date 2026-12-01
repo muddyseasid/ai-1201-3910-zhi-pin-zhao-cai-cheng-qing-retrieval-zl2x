@@ -27,5 +27,9 @@
 | TRAP-45 | 中文引文段落保留原文字符边界 | `src/tenderloom/tender_passages/service.py` | `tests/test_tender_passages.py::TestRetrieval::test_excerpt_has_original_offsets` |
 | TRAP-53 | 加入其他候选不改变已存在候选的信号 | `src/tenderloom/notice_freshness/service.py` | `tests/test_notice_freshness.py::TestSignal::test_candidate_invariance_in_mixed_batch` |
 | TRAP-54 | 修改字典后下游不复用上一份索引 | `src/tenderloom/tender_passages/service.py` | `tests/test_tender_passages.py::TestRetrieval::test_upstream_dictionary_replacement` |
+| TRAP-55 | 长句中的已知别名要识别为规范词，词表外内容保持原样 | `src/tenderloom/tender_passages/extract.py` | `tests/test_tender_passages.py::TestFollowupExpansion::test_alias_inside_long_sentence_matches_canonical` |
+| TRAP-56 | 换题后旧追问不能再影响排序 | `src/tenderloom/tender_passages/extract.py` | `tests/test_tender_passages.py::TestFollowupExpansion::test_topic_change_ignores_stale_follow_up` |
+| TRAP-57 | 追问词与主问同权导致引文偏离指定段落 | `src/tenderloom/tender_passages/extract.py` | `tests/test_tender_passages.py::TestFollowupExpansion::test_follow_up_terms_do_not_outrank_main_question` |
+| TRAP-58 | 相同输入重跑结果必须一致 | `src/tenderloom/tender_passages/extract.py` | `tests/test_tender_passages.py::TestFollowupExpansion::test_same_input_rerun_is_stable_across_processes` |
 
 发布安装同一个版本的索引、信号、限制与排序策略。服务以一次读取获得内容和实时限制，每张回执记录使用的版本与激活代际。
